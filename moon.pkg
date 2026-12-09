@@ -1,6 +1,10 @@
 import {
   "moonbitlang/moonback",
-  "moonbitlang/async/http",
+  "moonbitlang/core/async/http",
   "moonbitlang/async/io",
   "moonbitlang/core/json",
 }
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async/http" ],
+)

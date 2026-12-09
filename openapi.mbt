@@ -86,8 +86,9 @@ pub fn Router::generate_openapi(
       Trace => "trace"
       Patch => "patch"
       Connect => "CONNECT"
+      Extension(name) => name
     }
-    if route.meth == Connect {
+    if route.meth is (Connect | Extension(_)) {
       let additional = if item.get("additionalOperations")
         is Some(Object(items)) {
         items

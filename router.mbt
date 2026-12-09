@@ -46,7 +46,7 @@ pub fn[Ctx, Req : FromRequest, Res : ToResponse] Router::add(
       let response = ToResponse::to_response(handler(ctx, request))
       let writer = res.respond(status=response.status, headers=response.headers)
       if req.meth != Head && response.body is Some(body) {
-        writer.write(body)
+        writer.write(body.binary()[:])
       }
     },
   })

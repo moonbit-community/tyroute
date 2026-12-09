@@ -1,6 +1,6 @@
 name = "moonbit-community/tyroute"
 
-version = "0.4.0"
+version = "0.5.0"
 
 readme = "README.mbt.md"
 
@@ -15,6 +15,6 @@ options(
 )
 
 import {
-  "moonbitlang/moonback@0.8.9",
-  "moonbitlang/async@0.22.5",
+  "moonbitlang/moonback@0.9.0",
+  "moonbitlang/async@0.22.11",
 }

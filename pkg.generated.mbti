@@ -2,8 +2,8 @@
 package "moonbit-community/tyroute"
 
 import {
-  "moonbitlang/async/http",
   "moonbitlang/async/io",
+  "moonbitlang/core/async/http",
   "moonbitlang/core/json",
   "moonbitlang/moonback",
 }

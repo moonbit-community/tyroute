@@ -2,7 +2,6 @@ import {
   "moonbit-community/tyroute",
   "moonbitlang/moonback",
   "moonbitlang/core/string",
-  "moonbitlang/async",
 }
 
 supported_targets = "native+wasm"

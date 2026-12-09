@@ -9,6 +9,8 @@ choose the HTTP status, headers, and body.
 See [the handler API](docs/handlers.md) and the runnable
 [example](example/main.mbt).
 
+Tyroute 0.5 uses MoonBack 0.9 and its core async HTTP request methods.
+
 ## Development
 
 ```sh

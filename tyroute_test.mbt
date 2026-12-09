@@ -58,12 +58,13 @@ test "OpenAPI exports route facts without invoking converters or inventing contr
 }
 
 ///|
-test "OpenAPI normalizes capture names and describes catch-all and CONNECT routes" {
+test "OpenAPI normalizes capture names and describes catch-all and additional methods" {
   let router = @tyroute.Router()
     ..get("/users/:id", exported, ())
     ..post("/users/:user", exported, ())
     ..get("/files/*rest", exported, ())
     ..add("/tunnel", Connect, exported, ())
+    ..add("/tunnel", Extension("PROPFIND"), exported, ())
   let paths = json_field(
     router.generate_openapi(title="Routes", version="1"),
     "paths",
@@ -94,6 +95,14 @@ test "OpenAPI normalizes capture names and describes catch-all and CONNECT route
   assert_eq(json_field(connect, "responses"), {
     "default": { "description": "Response (schema not provided)" },
   })
+  let extension = json_field(
+    json_field(json_field(paths, "/tunnel"), "additionalOperations"),
+    "PROPFIND",
+  )
+  assert_eq(
+    json_field(extension, "responses"),
+    json_field(connect, "responses"),
+  )
 }
 
 ///|
